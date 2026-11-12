@@ -29,7 +29,7 @@
 - name: Create infisical-postgres quadlet
   containers.podman.podman_container:
     name: infisical-postgres
-    image: docker.io/postgres:14.24-alpine@sha256:b084304744d27cbc34513a1d2916129bd6a33383fa17b79b9a9030a950f14870
+    image: docker.io/postgres:14.24-alpine@sha256:928ce526d67711997cc5c6949b55382d4e7cb559d981d5899df132e4936ec03e
     state: quadlet
     quadlet_filename: infisical-postgres
     quadlet_file_mode: "0644"
