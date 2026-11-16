@@ -11,6 +11,6 @@ collections:
 
 roles:
   - name: geerlingguy.docker
-    version: 8.0.0
+    version: 8.0.1
   - name: geerlingguy.pip
     version: 3.1.2
