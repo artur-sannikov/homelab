@@ -16,7 +16,7 @@
 - name: Create Speedtest-tracker Quadlet
   containers.podman.podman_container:
     name: speedtest-tracker
-    image: lscr.io/linuxserver/speedtest-tracker:1.15.1@sha256:3851956ddff5b230a096c5414bfdf005e91aff3af48da9bcb4327dc41eff49e4
+    image: lscr.io/linuxserver/speedtest-tracker:1.15.1@sha256:b7833e43bcf53859efd08605a48740a5cfa741916019373e4dbe730fc59bedf0
     state: quadlet
     quadlet_filename: speedtest-tracker
     quadlet_file_mode: "0644"
