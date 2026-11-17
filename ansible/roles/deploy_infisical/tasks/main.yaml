@@ -81,7 +81,7 @@
 - name: Create infisical-backend quadlet
   containers.podman.podman_container:
     name: infisical-backend
-    image: docker.io/infisical/infisical:v0.167.10@sha256:1a8ed5e889988b37ffb439d67677de5f42b4864236a9c76fbfa9a097676daabd
+    image: docker.io/infisical/infisical:v0.167.11@sha256:4cefd7fec942f99b4a458130417ad5b2ad0b15e71300c5d7df8f5a877082fe8d
     state: quadlet
     quadlet_filename: infisical-backend
     quadlet_file_mode: "0644"
