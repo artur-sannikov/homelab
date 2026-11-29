@@ -1,3 +1,4 @@
+---
 - name: Update servers
   hosts: all
   serial: 2

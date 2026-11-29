@@ -1,3 +1,4 @@
+---
 - name: Reauth Tailscale clients
   hosts: tailscale_nodes
   become: true

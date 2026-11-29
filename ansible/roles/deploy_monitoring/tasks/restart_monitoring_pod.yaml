@@ -1,3 +1,4 @@
+---
 - name: Restart monitoring pod
   ansible.builtin.systemd_service:
     name: "monitoring-pod.service"

@@ -1,3 +1,4 @@
+---
 - name: Get podman user information
   ansible.builtin.getent:
     database: passwd

@@ -1,3 +1,4 @@
+---
 - name: Install go-golang
   ansible.builtin.apt:
     name: golang
