@@ -14,5 +14,9 @@ deploy-tailscale-subnet-router:
     @bash -c 'if [[ -z "${TAILSCALE_KEY}" ]]; then echo "TAILSCALE_KEY variable is not set."; exit 1; fi'
     cd ansible && ansible-playbook playbooks/deploy_tailscale_subnet_router.yaml
 
+reauth-tailscale:
+    @bash -c 'if [[ -z "${TAILSCALE_KEY}" ]]; then echo "TAILSCALE_KEY variable is not set."; exit 1; fi'
+    cd ansible && ansible-playbook playbooks/reauth_tailscale.yaml
+
 maintain:
     cd ansible && ansible-playbook -i inventory.yaml playbooks/maintenence.yaml
