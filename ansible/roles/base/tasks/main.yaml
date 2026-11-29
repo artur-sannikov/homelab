@@ -71,6 +71,8 @@
         owner: root
         group: root
         mode: "0644"
+        validate: "sshd -t -f %s"
+        backup: true
       notify: Restart sshd
     - name: Set ssh crypto-policies
       ansible.builtin.template:
@@ -119,6 +121,8 @@
         owner: root
         group: root
         mode: "0600"
+        validate: "sshd -t -f %s"
+        backup: true
       notify: Restart sshd
     - name: Limit access to ssh port
       tags: ufw
