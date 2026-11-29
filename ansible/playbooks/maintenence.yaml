@@ -1,6 +1,6 @@
 - name: Update servers
   hosts: all
-  serial: 1
+  serial: 2
   become: true
   gather_facts: true
   roles:
