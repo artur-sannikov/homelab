@@ -5,7 +5,7 @@
     state: latest
     upgrade: full
     autoremove: true
-  when: ansible_facts["distribution"] == "Debian" or ansible_facts["distribution"] == "Zorin OS"
+  when: ansible_facts["pkg_mgr"] == "apt"
 
 - name: Update Flatpaks
   ansible.builtin.command: flatpak update --noninteractive
@@ -15,7 +15,7 @@
 
 - name: Reboot if required
   when:
-    - ansible_facts["distribution"] == "Debian" or ansible_facts["distribution"] == "Zorin OS"
+    - ansible_facts["pkg_mgr"] == "apt"
   block:
     - name: Check if reboot required
       ansible.builtin.stat:
