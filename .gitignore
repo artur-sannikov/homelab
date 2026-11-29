@@ -1,5 +1,4 @@
 ansible/secrets.yaml
-ansible/ansible.cfg
 ansible/.ansible/
 ansible/host_vars/
 ansible/files/public_keys/ansible.pub
