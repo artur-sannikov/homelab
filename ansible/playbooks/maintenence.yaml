@@ -3,6 +3,5 @@
   serial: 1
   become: true
   gather_facts: true
-  ignore_errors: true
   roles:
     - maintenence
