@@ -8,6 +8,8 @@ collections:
     version: 1.2.3
   - name: ansible.posix
     version: 2.2.2
+  - name: containers.podman
+    version: 1.21.2
 
 roles:
   - name: geerlingguy.docker
