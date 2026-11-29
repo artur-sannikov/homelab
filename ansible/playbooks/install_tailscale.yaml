@@ -6,3 +6,4 @@
     - role: artis3n.tailscale.machine
       vars:
         tailscale_authkey: "{{ lookup('ansible.builtin.env', 'TAILSCALE_KEY') }}"
+        tailscale_args: "{{ tailscale_extra_args | default('') }}"

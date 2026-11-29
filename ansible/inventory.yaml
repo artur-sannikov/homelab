@@ -11,7 +11,8 @@ all:
         pulse: {}
     ubuntu:
       hosts:
-        caddyDMZ: {}
+        caddyDMZ:
+          tailscale_extra_args: "--accept-dns=false"
         pi:
           ansible_become_password: >-
             {{ lookup('ansible.builtin.pipe', 'rbw get raspberry-pi-password') }}
@@ -32,8 +33,10 @@ all:
           ansible_user: artur
         pve1:
           ansible_user: root
+          tailscale_extra_args: "--accept-dns=false"
         pve2:
           ansible_user: root
+          tailscale_extra_args: "--accept-dns=false"
         pbs:
           ansible_user: root
     services_srv:
@@ -61,6 +64,9 @@ all:
         monitoring: {}
         infisical: {}
         pulse: {}
+        caddyDMZ: {}
+        pve1: {}
+        pve2: {}
     podman:
       hosts:
         infisical: {}

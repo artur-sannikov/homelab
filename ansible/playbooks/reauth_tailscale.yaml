@@ -5,4 +5,4 @@
     - role: artis3n.tailscale.machine
       vars:
         tailscale_authkey: "{{ lookup('env', 'TAILSCALE_KEY') }}"
-        tailscale_args: "--force-reauth"
+        tailscale_args: "--force-reauth {{ tailscale_extra_args | default('') }}"
