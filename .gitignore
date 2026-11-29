@@ -22,7 +22,7 @@ secrets.auto.tfvars
 
 # Caddy
 Caddyfile
-ansible/roles/reverse_proxy/files/caddy_override.conf
+ansible/roles/deploy_caddy/files/caddy_override.conf
 
 .direnv
 
