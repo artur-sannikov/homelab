@@ -1,6 +1,7 @@
 ---
 - name: Install Tailscale
-  hosts: pbs,pbs_novi,services_srv,monitoring_srv,infisical_srv,pulse
+  hosts: tailscale_nodes
+  become: true
   roles:
     - role: artis3n.tailscale.machine
       vars:

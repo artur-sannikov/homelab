@@ -54,6 +54,13 @@ all:
     pulse_srv:
       hosts:
         pulse: {}
+    tailscale_nodes:
+      hosts:
+        pbs: {}
+        services: {}
+        monitoring: {}
+        infisical: {}
+        pulse: {}
     podman:
       hosts:
         infisical: {}

@@ -1,5 +1,6 @@
 - name: Reauth Tailscale clients
-  hosts: pbs,services,monitoring
+  hosts: tailscale_nodes
+  become: true
   roles:
     - role: artis3n.tailscale.machine
       vars:
