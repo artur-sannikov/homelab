@@ -15,7 +15,6 @@ ansible/ansible_collections/
 
 # OpenTofu
 secrets.auto.tfvars
-.terraform.lock.hcl
 **/.terraform/*
 *.tfstate
 *.tfstate.*
