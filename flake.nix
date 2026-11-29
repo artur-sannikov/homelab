@@ -43,6 +43,26 @@
             src = ./.;
             hooks = {
               nixfmt.enable = true;
+              shellcheck = {
+                enable = true;
+                files = "^ansible/.*\\.sh$";
+              };
+              check-json.enable = true;
+
+              tofu-fmt = {
+                enable = true;
+                name = "tofu-fmt";
+                entry = "${pkgs.opentofu}/bin/tofu -chdir=opentofu fmt -check -recursive";
+                files = "^opentofu/.*\\.tf$";
+                pass_filenames = false;
+              };
+
+              yamllint = {
+                enable = true;
+                name = "yamllint";
+                entry = "${pkgs.yamllint}/bin/yamllint";
+                files = "^(ansible|opentofu|\\.forgejo)/.*\\.ya?ml$";
+              };
 
               gitleaks = {
                 enable = true;
@@ -96,11 +116,14 @@
             buildInputs = enabledPackages ++ [
               pkgs.ansible-lint
               pkgs.infisicalsdk
+              pkgs.just
+              pkgs.opentofu
               pkgs.python314
               pkgs.python314Packages.ansible
               pkgs.python314Packages.ansible-core
               pkgs.rbw
               pkgs.renovate
+              pkgs.yamllint
             ];
           };
       });

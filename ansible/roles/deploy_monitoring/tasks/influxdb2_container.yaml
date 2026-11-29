@@ -1,3 +1,4 @@
+---
 - name: Create folders for InfluxDB2 config files
   ansible.builtin.file:
     path: "{{ podman_appdata_dir }}/{{ item }}"

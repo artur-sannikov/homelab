@@ -1,3 +1,4 @@
+---
 - name: Deploy Infisical
   hosts: infisical_srv
   become: true

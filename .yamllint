@@ -1,6 +1,15 @@
 ---
 extends: default
 
+ignore: |
+  ansible/ansible_collections/
+  ansible/roles/geerlingguy.*/
+  ansible/host_vars/
+  ansible/secrets.yaml
+  .direnv/
+  .ansible/
+  .pre-commit-config.yaml
+
 rules:
   comments:
     min-spaces-from-content: 1
@@ -11,5 +20,5 @@ rules:
     forbid-implicit-octal: true
     forbid-explicit-octal: true
   line-length:
-    max: 150
+    max: 180
     level: warning

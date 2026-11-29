@@ -1,3 +1,4 @@
+---
 - name: Deploy Unifi Network Controller
   hosts: unifi_controller_srv
   become: true

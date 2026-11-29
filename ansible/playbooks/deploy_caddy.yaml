@@ -1,3 +1,4 @@
+---
 - name: Deploy caddy
   hosts: caddyDMZ_srv
   become: true

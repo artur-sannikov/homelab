@@ -1,0 +1,49 @@
+---
+name: CI
+
+"on":
+  workflow_dispatch: {}
+  push:
+    branches: [main, devel, ci]
+pull_request: {}
+
+concurrency:
+  group: ci-${{ forgejo.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: debian-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ forgejo.event.pull_request.head.repo.full_name || forgejo.repository }}
+          ref: ${{ forgejo.event.pull_request.head.ref || forgejo.ref_name }}
+
+      - name: Install Lix
+        uses: https://git.asannikov.com/actions/install-lix@v1
+
+      - name: Run checks
+        run: nix flake check --print-build-logs
+
+      - name: Check OpenTofu
+        run: |
+          nix develop --command bash -c '
+            set -euo pipefail
+            tofu -chdir=opentofu fmt -check -recursive
+            for attempt in 1 2 3; do
+              if tofu -chdir=opentofu init -backend=false -input=false; then
+                break
+              fi
+              if [ "$attempt" -eq 3 ]; then
+                echo "tofu init failed after 3 attempts" >&2
+                exit 1
+              fi
+              echo "tofu init failed (attempt $attempt/3), retrying..." >&2
+              rm -rf opentofu/.terraform
+              sleep $((attempt * 10))
+            done
+            tofu -chdir=opentofu validate
+          '

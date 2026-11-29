@@ -1,3 +1,4 @@
+---
 - name: Deploy services
   hosts: services_srv
   become: true

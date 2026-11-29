@@ -1,0 +1,5 @@
+---
+exclude_paths:
+  - ansible_collections
+  - roles/geerlingguy.docker
+  - roles/geerlingguy.pip
