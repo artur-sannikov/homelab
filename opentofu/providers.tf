@@ -14,7 +14,7 @@ terraform {
     }
     infisical = {
       source  = "infisical/infisical"
-      version = "0.20.28"
+      version = "0.20.29"
     }
   }
 }
