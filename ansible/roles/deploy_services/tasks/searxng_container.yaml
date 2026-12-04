@@ -39,7 +39,7 @@
 - name: Create SearXNG quadlet
   containers.podman.podman_container:
     name: searxng
-    image: ghcr.io/searxng/searxng:2026.12.1-6438ff578@sha256:dbc1c8537d6f646625b3ac65df115ace2abf707cf2ff3dec19166cda32a8b32a
+    image: ghcr.io/searxng/searxng:2026.12.3-44427d4a8@sha256:86536739a79dcc0dfd2d5be129b241333ed0a3134cf393959957ab4f3b3c065d
     state: quadlet
     quadlet_filename: searxng
     quadlet_file_mode: "0644"
